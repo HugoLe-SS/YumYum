@@ -6,6 +6,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -17,7 +18,10 @@ private val darkColorScheme = AppColorScheme(
     primary = AppColors.primary,
     onPrimary = AppColors.onPrimary,
     secondary = AppColors.secondary,
-    onSecondary = AppColors.onSecondary,
+    surface = AppColors.surface,
+    onSurface = AppColors.onSurface,
+    error = AppColors.error,
+    onError = Color.White
 )
 
 private val lightColorScheme = AppColorScheme(
@@ -26,7 +30,10 @@ private val lightColorScheme = AppColorScheme(
     primary = AppColors.primaryLight,
     onPrimary = AppColors.onPrimaryLight,
     secondary = AppColors.secondaryLight,
-    onSecondary = AppColors.onSecondaryLight,
+    surface = AppColors.surfaceLight,
+    onSurface = AppColors.onSurfaceLight,
+    error = AppColors.errorLight,
+    onError = Color.White
 )
 
 private val typography = AppTypography(

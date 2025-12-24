@@ -1,8 +1,11 @@
 package com.example.datasource.di
 
 import android.content.Context
-import com.example.datasource.local.RoomDB.LocalDataSource
-import com.example.datasource.local.RoomDB.LocalDataSourceImpl
+import androidx.room.Room
+import com.example.datasource.local.RoomDB.AppDB
+import com.example.datasource.local.RoomDB.datasource.Restaurant.RestaurantLocalDataSource
+import com.example.datasource.local.RoomDB.datasource.Restaurant.RestaurantLocalDataSourceImpl
+import com.example.datasource.local.TransactionProvider
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,8 +19,20 @@ class DataSourceModule {
 
     @Provides
     @Singleton
-    fun providesLocalDataSource(@ApplicationContext context: Context): LocalDataSource {
-        return LocalDataSourceImpl(context)
+    fun provideAppDatabase(
+        @ApplicationContext context: Context
+    ): AppDB {
+        return Room.databaseBuilder(
+            context,
+            AppDB::class.java,
+            "app_database"
+        ).build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideTransactionProvider(db: AppDB): TransactionProvider {
+        return TransactionProvider(db)
     }
 
 

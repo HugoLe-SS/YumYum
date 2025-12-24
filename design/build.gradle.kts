@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
@@ -35,8 +37,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11) // Recommended syntax
+        }
     }
     buildFeatures {
         compose = true
@@ -50,6 +54,7 @@ android {
 dependencies {
 
     implementation(project(":utilities"))
+    implementation(project(":datasource"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -67,6 +72,13 @@ dependencies {
 
     implementation(libs.navigation.compose)
 
+    // Navigation 3
+    implementation(libs.androidx.navigation3.runtime)
 
     implementation(libs.androidx.compose.runtime)
+
+    //Paging 3
+    implementation(libs.paging.runtime)
+    implementation(libs.paging.compose)
+
 }

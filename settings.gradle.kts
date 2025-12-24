@@ -19,9 +19,10 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BaseAndroidProject"
+rootProject.name = "YumYum"
 include(":app")
 include(":design")
 include(":network")
 include(":utilities")
 include(":datasource")
+include(":search")

@@ -13,7 +13,10 @@ data class AppColorScheme(
     val primary: Color,
     val onPrimary: Color,
     val secondary: Color,
-    val onSecondary: Color,
+    val surface: Color,
+    val onSurface: Color,
+    val error: Color,
+    val onError: Color
 )
 
 data class AppTypography(
@@ -45,7 +48,10 @@ val LocalAppColorScheme = staticCompositionLocalOf {
         primary = Color.Unspecified,
         onPrimary = Color.Unspecified,
         secondary = Color.Unspecified,
-        onSecondary = Color.Unspecified
+        surface = Color.Unspecified,
+        onSurface = Color.Unspecified,
+        error = Color.Unspecified,
+        onError = Color.White
     )
 }
 

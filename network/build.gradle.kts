@@ -1,11 +1,14 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.ksp) //use ksp to replace kapt
+    alias(libs.plugins.kotlin.serialization)
 
-    kotlin("plugin.serialization") version "2.1.10" // to use supabase
+    //kotlin("plugin.serialization")
 }
 
 android {
@@ -40,8 +43,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11) // Recommended syntax
+        }
     }
     buildFeatures {
         compose = true
@@ -80,8 +85,6 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.messaging)
-
-
 
     //hilt
     implementation(libs.corountine.android)

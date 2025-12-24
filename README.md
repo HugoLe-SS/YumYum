@@ -1,4 +1,4 @@
-# 📱 BaseAndroidProject
+# 📱 YumYum
 
 A modern Android starter project with **multi-module architecture**, built using the latest Android development tools and best practices.
 
@@ -53,4 +53,4 @@ A modern Android starter project with **multi-module architecture**, built using
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/BaseAndroidProject.git
+   git clone https://github.com/your-username/YumYum.git
